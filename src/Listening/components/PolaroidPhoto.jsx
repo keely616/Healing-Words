@@ -1,8 +1,9 @@
 import { PushPin } from "./Decor";
-import potPic from "../../assets/pot.png";
 
-// Pinned polaroid of the seedling with a handwritten note and arrow.
-function PolaroidPhoto() {
+// Pinned polaroid of the plant. While wilted, shows `wiltedImage` if there is
+// one, otherwise a browned version of the healthy image.
+function PolaroidPhoto({ image, wiltedImage, alt, caption, wilted }) {
+    const filtered = wilted && !wiltedImage;
     return (
         <div>
             {/* Handwritten label with a curved arrow pointing at the photo */}
@@ -15,10 +16,10 @@ function PolaroidPhoto() {
 
             <div className="polaroid">
                 <PushPin style={{ top: "-6px", left: "50%", transform: "translateX(-50%)" }} />
-                <div className="polaroid-photo">
-                    <img src={potPic} alt="Pot of soil with a newly planted seed" />
+                <div className={filtered ? "polaroid-photo wilted" : "polaroid-photo"}>
+                    <img src={wilted && wiltedImage ? wiltedImage : image} alt={alt} />
                 </div>
-                <div className="handwritten polaroid-caption">the morning seed, day 0</div>
+                <div className="handwritten polaroid-caption">{caption}</div>
             </div>
         </div>
     );
