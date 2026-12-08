@@ -224,6 +224,9 @@
 .lp .segmented-bar div:last-child { border-right: none; }
 /* A filled segment turns gold (class added by PlantProgressBar.jsx). */
 .lp .segmented-bar div.filled { background: var(--mustard-gold); }
+/* Wilted: the panel turns dull brown so the red segments stand out. */
+.lp .growth-panel.wilted { background: #54443c; }
+.lp .segmented-bar.wilted div.filled { background: #c0392b; }
 
 /* ---------- controls ---------- */
 

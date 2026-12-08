@@ -1,4 +1,5 @@
 import { PushPin } from "./Decor";
+import potPic from "../../assets/pot.png";
 
 // Pinned polaroid of the seedling with a handwritten note and arrow.
 function PolaroidPhoto() {
@@ -15,10 +16,7 @@ function PolaroidPhoto() {
             <div className="polaroid">
                 <PushPin style={{ top: "-6px", left: "50%", transform: "translateX(-50%)" }} />
                 <div className="polaroid-photo">
-                    <img
-                        src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800"
-                        alt="Seedling"
-                    />
+                    <img src={potPic} alt="Pot of soil with a newly planted seed" />
                 </div>
                 <div className="handwritten polaroid-caption">the morning seed, day 0</div>
             </div>
