@@ -1,7 +1,7 @@
 import SeedStage from "../seed-stage/SeedStage";
 import SproutStage from "../sprout-stage/SproutStage";
 import SmallPlantStage from "../small-plant-stage/SmallPlantStage";
-import FloweringStage from "../Flowering-Stage/FloweringStage";
+import FloweringStage from "../flowering-stage/FloweringStage";
 import ThrivingStage from "../thriving-stage/ThrivingStage";
 
 // Lowest score first. A plant is in the last stage whose `startsAt` it reached.
