@@ -290,6 +290,32 @@
 .lp .lp-footer-nav a { color: inherit; text-decoration: none; }
 .lp .lp-footer-nav a:hover { text-decoration: underline; }
 
+/* ---------- plant feedback ---------- */
+
+/* The padding keeps the "Our little friend" note below the site header. */
+.lp .lp-left { padding-top: 40px; }
+.lp .lp-plant { position: relative; }
+/* "+N" / "-M" over the top of the photo; hidden again after 2 seconds. */
+.lp .floating-score {
+    position: absolute; top: 32px; left: 0; right: 0; z-index: 30;
+    display: flex; justify-content: center; gap: 24px;
+    font-size: 32px; font-weight: 700;
+    pointer-events: none;
+    animation: score-hide 0s linear 2s forwards;
+}
+@keyframes score-hide { to { visibility: hidden; } }
+.lp .score-gain { color: #3f7a3f; }
+.lp .score-loss { color: #c0392b; }
+/* Phrase under the photo; the margin clears the reminder note. */
+.lp .live-words { margin-top: 88px; min-height: 32px; font-size: 30px; text-align: center; }
+.lp .word-kind { color: #3f7a3f; font-weight: 700; }
+.lp .word-harsh { color: #c0392b; font-weight: 700; }
+.lp .replant-placeholder { font-size: 48px; }
+
+/* Development-only buttons, pinned just under the header on the right. */
+.lp .dev-panel { position: fixed; right: 16px; top: 64px; z-index: 200; display: flex; flex-wrap: wrap; gap: 8px; }
+.lp .dev-panel button { padding: 8px 12px; background: white; border: 1px dashed var(--ink); }
+
 /* ---------- small screens ---------- */
 
 /* Below 900px wide: stack everything in one column, photo first. */
