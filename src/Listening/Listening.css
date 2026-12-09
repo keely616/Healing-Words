@@ -124,8 +124,36 @@
 }
 .lp .polaroid:hover { transform: rotate(0deg); }
 /* Photo area: fixed shape, image cropped to fit with a soft vintage tint. */
-.lp .polaroid-photo { width: 100%; aspect-ratio: 20 / 23; background: #f0f0f0; overflow: hidden; }
-.lp .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(0.9); }
+/* .lp .polaroid-photo { width: 100%; aspect-ratio: 20 / 23; background: #f0f0f0; overflow: hidden; }
+.lp .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(0.9); } */
+.lp .polaroid-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 20 / 23;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+/* Original seedling picture */
+.lp .polaroid-photo img:first-child {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.2) contrast(0.9);
+}
+
+/* Animated GIF overlay */
+.lp .polaroid-photo .listening-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+    filter: none;
+}
 /* Handwritten caption in the frame's bottom margin. */
 .lp .polaroid-caption { font-size: 36px; line-height: 40px; text-align: center; margin-top: 32px; color: rgba(0,0,0,0.7); }
 

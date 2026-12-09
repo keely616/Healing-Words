@@ -20,7 +20,7 @@ function ListeningPage() {
                 <main className="lp-main">
                     {/* Left column: photo and sticky note */}
                     <div className="lp-left">
-                        <PolaroidPhoto />
+                        <PolaroidPhoto isListening={speech.status === "listening"} />
                         <ReminderNote />
                     </div>
                     {/* Right column: journal card with the controls */}
