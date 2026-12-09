@@ -299,10 +299,6 @@
 .lp .word-harsh { color: #c0392b; font-weight: 700; }
 .lp .replant-placeholder { font-size: 48px; }
 
-/* Development-only buttons, pinned just under the header on the right. */
-.lp .dev-panel { position: fixed; right: 16px; top: 64px; z-index: 200; display: flex; flex-wrap: wrap; gap: 8px; }
-.lp .dev-panel button { padding: 8px 12px; background: white; border: 1px dashed var(--ink); }
-
 /* ---------- small screens ---------- */
 
 /* Below 900px wide: stack everything in one column, photo first. */

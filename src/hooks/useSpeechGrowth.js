@@ -4,10 +4,19 @@ import { useEffect, useRef, useState } from "react";
 const SpeechRecognition =
     typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 
-// Start, pause and stop the microphone. Scoring from speech comes in the next round.
-// Returns the session state plus start / pause / stop controls.
+// Messages for the problems that end a session. Other errors (such as
+// silence) are ignored, and onend restarts recognition.
+const ERROR_MESSAGES = {
+    "not-allowed": "Microphone access was blocked.",
+    "service-not-allowed": "Microphone access was blocked.",
+    "audio-capture": "No microphone was found.",
+    network: "Speech recognition lost its connection.",
+};
+
+// Start, pause and stop the microphone. `onPhrase(text, stop)` is called
+// once for each finished phrase.
 // status: 'idle' | 'listening' | 'paused'
-export function useSpeechGrowth() {
+export function useSpeechGrowth(onPhrase) {
     const [status, setStatus] = useState("idle");
     const [message, setMessage] = useState(""); // feedback shown to the user
 
@@ -15,6 +24,11 @@ export function useSpeechGrowth() {
     // callbacks without triggering a re-render.
     const recognitionRef = useRef(null); // the active recognition session
     const statusRef = useRef("idle");    // mirrors `status` for callbacks
+    const onPhraseRef = useRef(onPhrase);
+
+    useEffect(() => {
+        onPhraseRef.current = onPhrase;
+    });
 
     // Keep the state and its ref in sync.
     const updateStatus = (next) => {
@@ -29,17 +43,31 @@ export function useSpeechGrowth() {
         if (recognition) recognition.stop();
     };
 
+    // End the session.
+    const stop = () => {
+        if (statusRef.current === "idle") return;
+        updateStatus("idle");
+        endRecognition();
+    };
+
     // Create a new recognition session and start listening.
     const beginRecognition = () => {
         const recognition = new SpeechRecognition();
         recognition.continuous = true; // keep listening across pauses in speech
 
-        // If the user denies microphone access, tell them and reset.
-        recognition.onerror = (e) => {
-            if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-                setMessage("Microphone access was blocked.");
-                updateStatus("idle");
+        // Only final results arrive (interimResults is off). The last one can
+        // arrive just after Stop, and still counts.
+        recognition.onresult = (e) => {
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) onPhraseRef.current(e.results[i][0].transcript, stop);
             }
+        };
+
+        recognition.onerror = (e) => {
+            const problem = ERROR_MESSAGES[e.error];
+            if (!problem) return;
+            setMessage(problem);
+            stop();
         };
 
         // Browsers end recognition after silence; restart while still listening.
@@ -77,13 +105,6 @@ export function useSpeechGrowth() {
         } else if (statusRef.current === "paused") {
             start();
         }
-    };
-
-    // End the session.
-    const stop = () => {
-        if (statusRef.current === "idle") return;
-        updateStatus("idle");
-        endRecognition();
     };
 
     // On unmount (e.g. leaving the page), shut the microphone off.
