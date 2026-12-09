@@ -3,13 +3,13 @@ const POINTS_PER_SPROUT = 10;
 
 // Segmented growth bar: one filled segment per 10 points.
 // `points` is 0-100; the aria attributes expose it to screen readers.
-function PlantProgressBar({ points = 0 }) {
+function PlantProgressBar({ points = 0, wilted = false }) {
     const filled = Math.floor(points / POINTS_PER_SPROUT);
     return (
         <div
-            className="segmented-bar"
+            className={wilted ? "segmented-bar wilted" : "segmented-bar"}
             role="progressbar"
-            aria-label="Seed growth"
+            aria-label="Plant growth"
             aria-valuemin={0}
             aria-valuemax={SPROUT_COUNT * POINTS_PER_SPROUT}
             aria-valuenow={points}

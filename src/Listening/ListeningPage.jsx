@@ -1,9 +1,9 @@
 import "./Listening.css";
 import Header from "../Header/Header";
-import PolaroidPhoto from "./PolaroidPhoto";
-import ReminderNote from "./ReminderNote";
-import JournalCard from "./JournalCard";
-import FooterNav from "./FooterNav";
+import PolaroidPhoto from "./components/PolaroidPhoto";
+import ReminderNote from "./components/ReminderNote";
+import JournalCard from "./components/JournalCard";
+import FooterNav from "./components/FooterNav";
 import { useSpeechGrowth } from "../hooks/useSpeechGrowth";
 
 // Scrapbook-style page where the user speaks and watches the plant grow.
@@ -25,7 +25,7 @@ function ListeningPage() {
                     </div>
                     {/* Right column: journal card with the controls */}
                     <div className="lp-right">
-                        <JournalCard speech={speech} />
+                        <JournalCard speech={speech} game={{ points: 0, wilted: false }} stageName="Seed" message="" />
                         <FooterNav />
                     </div>
                 </main>
