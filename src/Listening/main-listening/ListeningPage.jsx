@@ -1,10 +1,10 @@
 import "./Listening.css";
-import Header from "../Header/Header";
-import PolaroidPhoto from "./components/PolaroidPhoto";
-import ReminderNote from "./components/ReminderNote";
-import JournalCard from "./components/JournalCard";
-import FooterNav from "./components/FooterNav";
-import { useSpeechGrowth } from "../hooks/useSpeechGrowth";
+import Header from "../../Header/Header";
+import SeedStage from "../stages/seed-stage/SeedStage";
+import ReminderNote from "../components/ReminderNote";
+import JournalCard from "../components/JournalCard";
+import FooterNav from "../components/FooterNav";
+import { useSpeechGrowth } from "../../hooks/useSpeechGrowth";
 
 // Scrapbook-style page where the user speaks and watches the plant grow.
 // Owns the speech state and passes it down to the journal card.
@@ -20,7 +20,7 @@ function ListeningPage() {
                 <main className="lp-main">
                     {/* Left column: photo and sticky note */}
                     <div className="lp-left">
-                        <PolaroidPhoto isListening={speech.status === "listening"} />
+                        <SeedStage wilted={false} isListening={speech.status === "listening"} />
                         <ReminderNote />
                     </div>
                     {/* Right column: journal card with the controls */}
