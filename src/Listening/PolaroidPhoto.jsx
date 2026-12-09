@@ -1,7 +1,8 @@
 import { PushPin } from "./Decor";
+import wateringGif from "../assets/watering.gif";
 
 // Pinned polaroid of the seedling with a handwritten note and arrow.
-function PolaroidPhoto() {
+function PolaroidPhoto({ isListening }) {
     return (
         <div>
             {/* Handwritten label with a curved arrow pointing at the photo */}
@@ -19,6 +20,16 @@ function PolaroidPhoto() {
                         src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800"
                         alt="Seedling"
                     />
+                    {isListening && (
+                        <img
+                            className="listening-video"
+                            src={wateringGif}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                        />
+                    )}
                 </div>
                 <div className="handwritten polaroid-caption">the morning seed, day 0</div>
             </div>
