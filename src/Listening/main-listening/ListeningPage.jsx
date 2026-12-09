@@ -37,7 +37,7 @@ function ListeningPage() {
                         {/* Left column: the plant for this stage, then the words heard */}
                         <div className="lp-left">
                             <div className="lp-plant">
-                                <stage.Component wilted={game.wilted} />
+                                <stage.Component wilted={game.wilted} isListening={speech.status === "listening"} />
                                 {event && <FloatingScore key={event.id} {...event} />}
                                 <ReminderNote />
                             </div>
