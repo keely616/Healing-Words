@@ -25,3 +25,18 @@ export const NEUTRAL_WORDS = [
     "like",
     "no",
 ];
+
+// Words that turn around the word after them. Speech recognition may drop the
+// apostrophe, so both spellings are listed.
+export const NEGATORS = [
+    "not",
+    "never",
+    "don't",
+    "dont",
+    "isn't",
+    "isnt",
+    "aren't",
+    "arent",
+    "wasn't",
+    "wasnt",
+];
