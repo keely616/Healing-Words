@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { PushPin } from "./Decor";
 import wateringGif from "../../assets/watering.gif";
 
@@ -7,6 +8,14 @@ import wateringGif from "../../assets/watering.gif";
 // id remounts the image, which restarts the clip.
 function PolaroidPhoto({ image, wiltedImage, alt, caption, wilted, wateringId }) {
     const filtered = wilted && !wiltedImage;
+
+    // The GIF is large. Start downloading it when the page opens (not when the
+    // site loads, which would cost landing-page visitors) so it is cached by
+    // the first kind phrase. Repeat calls are cheap once it is cached.
+    useEffect(() => {
+        new Image().src = wateringGif;
+    }, []);
+
     return (
         <div>
             {/* Handwritten label with a curved arrow pointing at the photo */}
