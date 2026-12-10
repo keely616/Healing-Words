@@ -312,6 +312,26 @@
 .lp .word-harsh { color: #c0392b; font-weight: 700; }
 .lp .replant-placeholder { font-size: 48px; }
 
+
+.lp-transcript {
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px dashed #b9a58f;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.45);
+    color: #51483f;
+    overflow-wrap: anywhere;
+}
+
+.lp-transcript p {
+    margin: 5px 0;
+}
+
+.lp-transcript .mono {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
 /* ---------- small screens ---------- */
 
 /* Below 900px wide: stack everything in one column, photo first. */
@@ -320,3 +340,6 @@
     .lp-left, .lp-right { grid-column: auto; }
     .lp-left { max-width: 420px; margin: 64px auto 0; }
 }
+
+
+
