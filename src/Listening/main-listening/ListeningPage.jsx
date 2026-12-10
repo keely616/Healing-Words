@@ -17,16 +17,10 @@ function ListeningPage() {
     const { game, event, floats, sessionStart, say, startSession, removeFloat, reset } = useGrowthGame();
     const stage = getStage(game.points);
 
-    // const handlePhrase = async (text, stop) => {
-    //     const words = await classifyWords(text);
-    //     if (words.length && say(words).dead) stop();
-    // };
-    const handlePhrase = async (text) => {
+    // Each finished phrase scores the plant; if that kills it, stop listening.
+    const handlePhrase = async (text, stop) => {
         const words = await classifyWords(text);
-    
-        if (words.length) {
-            say(words);
-        }
+        if (words.length && say(words).dead) stop();
     };
     const speech = useSpeechGrowth(handlePhrase);
 

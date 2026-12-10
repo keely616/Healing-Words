@@ -298,7 +298,7 @@
 /* "+N" / "-M" start low on the photo and float up (see FloatingScore.jsx). */
 .lp .floating-score {
     position: absolute; top: 160px; left: 0; right: 0; z-index: 30;
-    font-size: 44px; font-weight: 700;
+    font-size: 28px; font-weight: 700;
     pointer-events: none;
 }
 .lp .floating-score span {
