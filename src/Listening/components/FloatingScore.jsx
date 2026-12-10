@@ -1,11 +1,28 @@
-// "+N" / "-M" shown briefly over the photo, in the order the words were said.
-// Give it a new `key` for each phrase so it appears again.
-function FloatingScore({ gained, lost, first }) {
-    const gain = gained > 0 && <span key="gain" className="score-gain">+{gained}</span>;
-    const loss = lost > 0 && <span key="loss" className="score-loss">-{lost}</span>;
+import { motion, useReducedMotion } from "motion/react";
+
+const FLOAT_SECONDS = 1.5;
+
+// Each number drifts up off the photo, grows a little and fades out.
+function FloatingScore({ floats, onDone }) {
+    const reduceMotion = useReducedMotion();
     return (
         <div className="mono floating-score" aria-live="polite">
-            {first === "harsh" ? [loss, gain] : [gain, loss]}
+            {floats.map((float) => (
+                <motion.span
+                    key={float.id}
+                    className={`score-${float.tone}`}
+                    initial={{ opacity: 0, x: float.shift }}
+                    animate={{
+                        opacity: [0, 1, 1, 0],
+                        x: float.shift,
+                        ...(reduceMotion ? {} : { y: [0, -30, -80, -130], scale: [0.8, 1.1, 1.2, 1.25] }),
+                    }}
+                    transition={{ duration: FLOAT_SECONDS, delay: float.delay, times: [0, 0.15, 0.6, 1], ease: "easeOut" }}
+                    onAnimationComplete={() => onDone(float.id)}
+                >
+                    {float.text}
+                </motion.span>
+            ))}
         </div>
     );
 }

@@ -143,7 +143,6 @@ export function useSpeechGrowth(onPhrase) {
     const statusRef = useRef("idle");
     const transcriptRef = useRef("");
     const onPhraseRef = useRef(onPhrase);
-    const shouldProcessRef = useRef(false);
 
     useEffect(() => {
         onPhraseRef.current = onPhrase;
@@ -162,11 +161,17 @@ export function useSpeechGrowth(onPhrase) {
 
         recognition.onresult = (e) => {
             let recognitionTranscript = "";
-        
+
             for (let i = 0; i < e.results.length; i++) {
                 recognitionTranscript += e.results[i][0].transcript + " ";
             }
-        
+
+            // Score each finished phrase as it arrives. The last one can arrive
+            // just after Stop, and still counts.
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) onPhraseRef.current(e.results[i][0].transcript, stop);
+            }
+
             const updatedTranscript = [transcriptAtStart, recognitionTranscript.trim()]
                 .filter(Boolean)
                 .join(" ");
@@ -180,7 +185,6 @@ export function useSpeechGrowth(onPhrase) {
 
             if (problem) {
                 setMessage(problem);
-                shouldProcessRef.current = false;
                 updateStatus("idle");
             }
         };
@@ -201,17 +205,6 @@ export function useSpeechGrowth(onPhrase) {
 
             if (recognitionRef.current === recognition) {
                 recognitionRef.current = null;
-            }
-
-            // Only score after the user explicitly stops.
-            if (shouldProcessRef.current) {
-                shouldProcessRef.current = false;
-
-                const finalTranscript = transcriptRef.current.trim();
-
-                if (finalTranscript) {
-                    onPhraseRef.current(finalTranscript);
-                }
             }
         };
 
@@ -238,7 +231,6 @@ export function useSpeechGrowth(onPhrase) {
         if (statusRef.current === "idle") {
             transcriptRef.current = "";
             setTranscript("");
-            shouldProcessRef.current = false;
         }
 
         setMessage("");
@@ -249,23 +241,10 @@ export function useSpeechGrowth(onPhrase) {
     const stop = () => {
         if (statusRef.current === "idle") return;
 
-        shouldProcessRef.current = true;
         updateStatus("idle");
 
         const recognition = recognitionRef.current;
-
-        if (recognition) {
-            recognition.stop();
-        } else {
-            // Handles stopping while paused.
-            shouldProcessRef.current = false;
-
-            const finalTranscript = transcriptRef.current.trim();
-
-            if (finalTranscript) {
-                onPhraseRef.current(finalTranscript);
-            }
-        }
+        if (recognition) recognition.stop();
     };
 
     const pause = () => {
@@ -284,7 +263,6 @@ export function useSpeechGrowth(onPhrase) {
     useEffect(() => {
         return () => {
             statusRef.current = "idle";
-            shouldProcessRef.current = false;
 
             const recognition = recognitionRef.current;
             recognitionRef.current = null;

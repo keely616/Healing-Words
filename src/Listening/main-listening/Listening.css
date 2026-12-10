@@ -295,15 +295,16 @@
 /* The padding keeps the "Our little friend" note below the site header. */
 .lp .lp-left { padding-top: 40px; }
 .lp .lp-plant { position: relative; }
-/* "+N" / "-M" over the top of the photo; hidden again after 2 seconds. */
+/* "+N" / "-M" start low on the photo and float up (see FloatingScore.jsx). */
 .lp .floating-score {
-    position: absolute; top: 32px; left: 0; right: 0; z-index: 30;
-    display: flex; justify-content: center; gap: 24px;
-    font-size: 32px; font-weight: 700;
+    position: absolute; top: 160px; left: 0; right: 0; z-index: 30;
+    font-size: 28px; font-weight: 700;
     pointer-events: none;
-    animation: score-hide 0s linear 2s forwards;
 }
-@keyframes score-hide { to { visibility: hidden; } }
+.lp .floating-score span {
+    position: absolute; left: 0; right: 0; text-align: center;
+    text-shadow: 0 0 4px #fffdf7, 0 0 8px #fffdf7, 0 0 12px #fffdf7;
+}
 .lp .score-gain { color: #3f7a3f; }
 .lp .score-loss { color: #c0392b; }
 /* Phrase under the photo; the margin clears the reminder note. */
