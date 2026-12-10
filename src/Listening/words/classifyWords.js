@@ -1,4 +1,6 @@
 import { afinn165 } from "afinn-165";
+import { clean } from "./clean";
+import { applyNegation } from "./negation";
 import { HARSH_WORDS, KIND_WORDS, NEUTRAL_WORDS } from "./overrides";
 
 // Returns "kind", "harsh" or "neutral" for one lowercase word.
@@ -16,13 +18,11 @@ export function rateWord(word) {
     return "neutral";
 }
 
-const clean = (text) => text.toLowerCase().replace(/[^a-z']/g, "");
-
 // Turns a spoken phrase into [{ text, kind }]. `askApi` is the connection
 // point for an online word service; it is not passed yet, so it is off.
 export async function classifyWords(phrase, askApi) {
     const texts = phrase.trim().split(/\s+/).filter(Boolean);
-    return Promise.all(
+    const words = await Promise.all(
         texts.map(async (text) => {
             const word = clean(text);
             const kind = rateWord(word);
@@ -34,4 +34,5 @@ export async function classifyWords(phrase, askApi) {
             }
         }),
     );
+    return applyNegation(words);
 }

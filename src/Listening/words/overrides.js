@@ -25,3 +25,21 @@ export const NEUTRAL_WORDS = [
     "like",
     "no",
 ];
+
+// Words a negator reaches past, as in "not very good".
+export const FILLER_WORDS = ["a", "an", "very", "so", "really", "that", "too"];
+
+// Words that turn around the word after them. Speech recognition may drop the
+// apostrophe, so both spellings are listed.
+export const NEGATORS = [
+    "not",
+    "never",
+    "don't",
+    "dont",
+    "isn't",
+    "isnt",
+    "aren't",
+    "arent",
+    "wasn't",
+    "wasnt",
+];
