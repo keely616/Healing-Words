@@ -17,9 +17,16 @@ function ListeningPage() {
     const { game, event, floats, sessionStart, say, startSession, removeFloat, reset } = useGrowthGame();
     const stage = getStage(game.points);
 
-    const handlePhrase = async (text, stop) => {
+    // const handlePhrase = async (text, stop) => {
+    //     const words = await classifyWords(text);
+    //     if (words.length && say(words).dead) stop();
+    // };
+    const handlePhrase = async (text) => {
         const words = await classifyWords(text);
-        if (words.length && say(words).dead) stop();
+    
+        if (words.length) {
+            say(words);
+        }
     };
     const speech = useSpeechGrowth(handlePhrase);
 
@@ -56,6 +63,15 @@ function ListeningPage() {
                                 <ReminderNote />
                             </div>
                             <LiveWords words={event?.words} />
+                            <div className="lp-transcript" aria-live="polite">
+                                <p className="mono">YOUR TRANSCRIPT</p>
+                                <p>
+                                    {speech.transcript ||
+                                        (speech.status === "listening"
+                                            ? "Listening..."
+                                            : "Your words will appear here.")}
+                                </p>
+                            </div>
                         </div>
                         {/* Right column: journal card with the controls */}
                         <div className="lp-right">
