@@ -4,7 +4,9 @@ import { parseDevState } from "./devState";
 import { floatsFor } from "./floats";
 import { describeStageChange } from "../stages/main-stage/stageList";
 
-const WATERING_MS = 1770; // one play of watering.gif
+const WATERING_PLAY_MS = 1770; // one play of watering.gif
+const WATERING_PLAYS = 2;
+const WATERING_MS = WATERING_PLAY_MS * WATERING_PLAYS;
 
 const initialGame = () => (import.meta.env.DEV ? parseDevState(window.location.search) : createState());
 
