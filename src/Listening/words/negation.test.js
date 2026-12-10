@@ -16,7 +16,12 @@ describe("negation", () => {
         expect(await lastKind("Don't hate")).not.toBe("harsh");
         expect(await lastKind("isn’t great")).not.toBe("kind");
     });
-    test("only reaches the word right after the negator", async () => {
+    test("reaches past filler words", async () => {
+        expect(await lastKind("not very good")).toBe("neutral");
+        expect(await lastKind("never really that bad")).toBe("neutral");
+        expect(await lastKind("so very good")).toBe("kind");
+    });
+    test("stops at any other word", async () => {
         expect(await lastKind("not today, beautiful")).toBe("kind");
     });
     test("leaves neutral words and ordinary phrases alone", async () => {
