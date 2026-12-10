@@ -14,7 +14,7 @@ import { classifyWords } from "../words/classifyWords";
 
 // Scrapbook-style page where the user speaks and watches the plant grow.
 function ListeningPage() {
-    const { game, event, floats, sessionStart, say, startSession, removeFloat, reset } = useGrowthGame();
+    const { game, event, floats, wateringId, sessionStart, say, startSession, removeFloat, reset } = useGrowthGame();
     const stage = getStage(game.points);
 
     // Each finished phrase scores the plant; if that kills it, stop listening.
@@ -52,7 +52,7 @@ function ListeningPage() {
                         {/* Left column: the plant for this stage, then the words heard */}
                         <div className="lp-left">
                             <div className="lp-plant">
-                                <stage.Component wilted={game.wilted} isListening={speech.status === "listening"} />
+                                <stage.Component wilted={game.wilted} wateringId={wateringId} />
                                 <FloatingScore floats={floats} onDone={removeFloat} />
                                 <ReminderNote />
                             </div>
